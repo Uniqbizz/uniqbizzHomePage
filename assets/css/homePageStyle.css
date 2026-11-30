@@ -906,7 +906,7 @@ body{
 .dev {
     position: relative;
     overflow: hidden;
-    padding: 0 20px 110px;
+    padding: 0 20px 60px;
     background: #fff;
 }
 .sprite {
@@ -982,7 +982,92 @@ body{
     width: 22px;
     height: 18px;
 }
+/* ---------- Why choose us ---------- */
+.why {
+    padding: 0px 20px 120px;
+    background:
+        url("../images/image-bg03.webp") bottom center / max(100%, 2400px) auto no-repeat,
+        #fff;
+}
+.why-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+.why-head {
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 60px 0px 0px 0px;
+}
+.why-head .about-lead {
+    margin: 0 auto;
+}
 
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+/* Cards */
+.wc-card {
+    padding: 36px 28px 40px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 14px 36px rgba(70, 80, 130, .1);
+    transition: transform .3s ease-out, box-shadow .3s ease-out;
+}
+.wc-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 44px rgba(70, 80, 130, .18);
+    background: #e7f0fb;
+}
+
+/* Plus icon: the circle colours come from --a and --b on each card */
+.wc-icon {
+    position: relative;
+    display: block;
+    width: 49px;
+    height: 49px;
+    margin-bottom: 24px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--a), var(--b));
+    transition: transform .4s ease;
+}
+.wc-icon::before,
+.wc-icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    background: #fff;
+    transform: translate(-50%, -50%);
+}
+.wc-icon::before {
+    width: 19px;
+    height: 3px;
+}
+.wc-icon::after {
+    width: 3px;
+    height: 19px;
+}
+.wc-card:hover .wc-icon {
+    transform: rotate(90deg);
+}
+
+.wc-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #000;
+}
+.wc-text {
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #6d7080;
+}
 
 /* Tablet and mobile: hamburger + full-width accordion menu */
 @media (max-width:991px){
@@ -1049,6 +1134,12 @@ body{
         max-width: 440px;
         order: 2;      /* text first on small screens */
     }
+    .why {
+        padding: 40px 20px 90px;
+    }
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 @media (max-width: 767px) {
@@ -1082,6 +1173,9 @@ body{
         margin-bottom: 30px;
     }
     .features-grid {
+        grid-template-columns: 1fr;
+    }
+    .why-grid {
         grid-template-columns: 1fr;
     }
 }
