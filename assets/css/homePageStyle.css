@@ -984,7 +984,7 @@ body{
 }
 /* ---------- Why choose us ---------- */
 .why {
-    padding: 0px 20px 120px;
+    padding: 0px 20px 60px;
     background:
         url("../images/image-bg03.webp") bottom center / max(100%, 2400px) auto no-repeat,
         #fff;
@@ -1069,6 +1069,156 @@ body{
     color: #6d7080;
 }
 
+/* ---------- Connectivity ---------- */
+.pd {
+    overflow: hidden;
+    padding: 0px 0px 100px 20px;
+    background: linear-gradient(180deg, #f3f7fd 0%, #fff 100%);
+}
+.pd-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+/* Numbered list */
+.pd-list {
+    counter-reset: step;
+    display: grid;
+    gap: 38px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.pd-item {
+    position: relative; 
+    --a: #2c73ff;
+    --b: #0e41dc;
+    --ring: rgba(44, 115, 255, .18);
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 43px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+/* Dashed line from each circle down to the next one (1 → 2 → 3) */
+.pd-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 49px;               /* 43px circle + 6px gap */
+    bottom: -32px;           /* reaches the next circle, minus a 6px gap (list gap is 38px) */
+    left: 21.5px;            /* centre of the 43px circle */
+    border-left: 2px dashed #c3c3c3;
+    transform: translateX(-50%);
+}
+.pd-item.alt {
+    --a: #ff6833;
+    --b: #ff4237;
+    --ring: rgba(255, 104, 51, .2);
+}
+.pd-item::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border-radius: 50%;
+    background: linear-gradient(to left, var(--a), var(--b) 72%);
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    transition: transform .3s, box-shadow .3s;
+}
+.pd-item:hover::before {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 8px var(--ring);
+}
+.pd-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+}
+.pd-item p {
+    max-width: 420px;
+    margin: 0;
+    font-family: "Nunito", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #6d7080;
+}
+
+/* Image collage: positioned in % so it scales as one piece */
+.pd-visual {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 27 / 26;
+    margin: 0 auto;
+}
+.pd-img {
+    position: absolute;
+    height: auto;
+    transition: transform .3s ease-out;
+}
+.pd-phone  { 
+    z-index: 2; 
+    top: 1%;   
+    left: 27%; 
+    width: 46.3%; 
+}
+.pd-people { 
+    z-index: 3; 
+    bottom: 0; 
+    left: 0;   
+    width: 100%; 
+}
+.pd-people:hover {
+    transform: translateY(-8px);
+}
+.elementor-spacer-inner {
+    margin: 0% 50% 0% 0%;
+    padding: 0 0 0 0;
+    border-style: dashed;
+    border-width: 0 2px 0 0;
+    border-color: #C3C3C3;
+    border-radius: 0 0 0 0;
+}
+
+/* Dots (drawn in CSS) reuse the fadeInDown keyframes from the hero */
+.pd-dot {
+    position: absolute;
+    z-index: 1;
+    border-radius: 50%;
+    opacity: 0;
+    animation: fadeInDown .8s ease-out .4s forwards;
+}
+.pd-dot-1 { 
+    top: 8%;  
+    left: 10%; 
+    width: 10px; 
+    height: 10px; 
+    background: #ffa21f; 
+}
+.pd-dot-2 { 
+    top: 20%; 
+    right: 8%; 
+    width: 8px; 
+    height: 8px;  
+    background: #2f7bf5; 
+}
+.pd-dot-3 { 
+    top: 46%; 
+    left: 4%;  
+    width: 10px; 
+    height: 10px; 
+    background: #e75bff; 
+}
+
+
 /* Tablet and mobile: hamburger + full-width accordion menu */
 @media (max-width:991px){
     .bar{
@@ -1139,6 +1289,17 @@ body{
     }
     .why-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+    .pd {
+        padding: 70px 20px;
+    }
+    .pd-inner {
+        grid-template-columns: 1fr;
+        gap: 56px;
+    }
+    .pd-visual {
+        max-width: 440px;
+        order: 2;      /* text first on small screens */
     }
 }
 
