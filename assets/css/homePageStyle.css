@@ -864,6 +864,44 @@ body{
     left: 5%; 
 }
 
+/* ---------- Call to action ---------- */
+.cta {
+    padding: 0 20px 100px;
+    background: #fff;
+}
+.cta-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    max-width: 1199px;
+    margin: 0 auto;
+    padding: 56px 64px;
+    overflow: hidden;
+    border-radius: 0px 24px;
+    background:
+        url("../images/blue-bg01.webp") center / cover no-repeat,
+        linear-gradient(90deg, #3f15a7, #1257cf);   /* fallback if the image is missing */
+    color: #fff;
+}
+.cta-title {
+    margin: 0;
+    font-size: clamp(24px, 3.4vw, 36px);
+    font-weight: 600;
+    line-height: 1.35;
+}
+.cta-box .btn {
+    flex: none;
+}
+
+/* White button for dark backgrounds */
+.btn-light {
+    color: var(--hover);
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(20, 20, 80, .2);
+}
+
 /* Tablet and mobile: hamburger + full-width accordion menu */
 @media (max-width:991px){
     .bar{
@@ -933,6 +971,14 @@ body{
     .stage-card,
     .dot-7 {
         display: none;
+    }
+    .cta {
+        padding: 0 16px 70px;
+    }
+    .cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 28px;
     }
 }
 @media (max-width: 575px) {
