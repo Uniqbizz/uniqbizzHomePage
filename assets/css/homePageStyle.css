@@ -1072,7 +1072,7 @@ body{
 /* ---------- Connectivity ---------- */
 .pd {
     overflow: hidden;
-    padding: 0px 0px 100px 20px;
+    padding: 0px 0px 60px 20px;
     background: linear-gradient(180deg, #f3f7fd 0%, #fff 100%);
 }
 .pd-inner {
@@ -1217,7 +1217,167 @@ body{
     height: 10px; 
     background: #e75bff; 
 }
+/* ---------- Pricing ---------- */
+.pricing {
+    padding: 0px 20px 110px;
+    background: #fff;
+}
+.pricing-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+}
+.pricing-inner .why-head {
+    max-width: 620px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 30px 0px 60px 0px;
+}
+.pc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
 
+/* Cards */
+.pc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding: 30px 30px 34px;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 12px 40px rgba(70, 80, 130, .1);
+    text-align: center;
+    transition: transform .3s ease-out, box-shadow .3s ease-out;
+}
+.pc-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 50px rgba(70, 80, 130, .18);
+}
+.pc-name {
+    margin: 0 0 18px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+}
+.pc-icon {
+    display: block;
+    width: 140px;
+    height: auto;
+    margin-bottom: 8px;
+    transition: transform .4s ease;
+}
+.pc-card:hover .pc-icon {
+    transform: translateY(-6px);
+}
+
+/* Price */
+.pc-price {
+    margin: 0 0 24px;
+    font-size: 45px;
+    font-weight: 700;
+    /* line-height: 1; */
+    color: #1b4fd0;
+}
+.pc-price sup {
+    margin-right: .2em;
+    font-size: .55em;
+    font-weight: 500;
+    vertical-align: 5px;
+}
+.pc-price sub {
+    margin-left: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    vertical-align: baseline;
+    color: #000;
+}
+
+/* Feature list */
+.pc-list {
+    flex: 1;                      /* pushes the button to the bottom so all buttons line up */
+    width: 100%;
+    margin: 0 0 28px;
+    padding: 22px 0 0;
+    border-top: 1px solid #eceef6;
+    list-style: none;
+}
+.pc-list li {
+    margin: 0 0 14px;
+    font-size: 13px;
+    color: #6d7080;
+}
+.pc-list li:last-child {
+    margin-bottom: 0;
+}
+.pc-list strong {
+    font-weight: 600;
+    color: #4b4e62;
+}
+
+/* Button */
+.pc-btn {
+    display: block;
+    width: 100%;
+    padding: 14px 10px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #ff3834, #ff7133);
+    box-shadow: 0 8px 18px rgba(255, 81, 51, .28);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #fff;
+    transition: transform .25s, box-shadow .25s;
+}
+.pc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(255, 81, 51, .4);
+}
+.pc-btn:focus-visible {
+    outline: 2px solid var(--hover);
+    outline-offset: 3px;
+}
+
+/* Featured card */
+.pc-featured {
+    background: linear-gradient(135deg, #2c0e8c 0%, #1458d8 100%);
+}
+.pc-featured .pc-name,
+.pc-featured .pc-price,
+.pc-featured .pc-price sub {
+    color: #fff;
+}
+.pc-featured .pc-list {
+    border-top-color: rgba(255, 255, 255, .45);
+}
+.pc-featured .pc-list li {
+    font-weight: 600;
+    color: #fff;
+}
+.pc-ribbon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 96px;
+    height: 96px;
+    overflow: hidden;
+    pointer-events: none;
+}
+.pc-ribbon span {
+    position: absolute;
+    top: -20px;
+    right: -50px;
+    width: 140px;
+    padding: 50px 0px 10px;
+    background: linear-gradient(90deg, #ff3834, #ff7133);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    color: #fff;
+    transform: rotate(45deg);
+}
 
 /* Tablet and mobile: hamburger + full-width accordion menu */
 @media (max-width:991px){
@@ -1300,6 +1460,14 @@ body{
     .pd-visual {
         max-width: 440px;
         order: 2;      /* text first on small screens */
+    }
+    .pricing {
+        padding: 40px 20px 80px;
+    }
+    .pc-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
     }
 }
 
