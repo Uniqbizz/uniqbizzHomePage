@@ -1,15 +1,14 @@
-:root{
-  --bg: #ecf0fd; 
-  --bg2: #eef0fb; 
+:root {
   --ink: #14141c; 
   --panel: #fff; 
   --hover: #4f46e5;
+  --header-h: 84px;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top,0px); 
   padding-bottom: env(safe-area-inset-bottom,0px);
 }
-html{ 
-    scroll-padding-top: env(safe-area-inset-top,0px);
+html {
+    scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
 }
 *,
 *::before,
@@ -25,6 +24,7 @@ body{
 .homeBackshape {
     position: relative;
     overflow: hidden;
+    padding-top: var(--header-h);
     background-image: url("../images/banner.webp");
     background-position: bottom center;
     background-repeat: no-repeat;
@@ -42,21 +42,38 @@ body{
     top: -150px;
     left: -75px;
 }
-.header{ 
-    position: relative;
-    z-index: 20;
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    transition: background .3s, box-shadow .3s;
 }
-.header.open{
+.header.open {
     background: var(--panel);
 }
-.bar{
+.header.is-scrolled {
+    background: rgba(255, 255, 255, .92);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 6px 24px rgba(30, 30, 90, .1);
+}
+.header.is-scrolled .bar {
+    height: 68px;
+}
+.header.is-scrolled.open {
+    background: var(--panel);
+}
+.bar {
     max-width: 1140px;
     margin: 0 auto;
     padding: 0 20px;
-    height: 84px;
+    height: var(--header-h);
     display: flex;
     align-items: center;
     justify-content: space-between;
+    transition: height .3s;
 }
 .logo{
     display: flex;
@@ -118,7 +135,7 @@ body{
     transition: color .2s;
     text-decoration: none;
 }
-.item>a:hover,.item.active>a{
+.item>a:hover {
     color: var(--hover);
 }
 .item>a:focus-visible,.toggle:focus-visible,.logo:focus-visible{
@@ -193,35 +210,6 @@ body{
     background: linear-gradient(to right, #FF3834 0%, #FF7133 100%);
 }
 
-/* Image cluster */
-.hero-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
-    margin-top: 56px;
-}
-.hero-visual img {
-    display: block;
-    max-width: 100%;
-    height: auto;
-}
-.hero-phone {
-    width: min(401px, 100%);
-}
-.hero-card {
-    flex: none;
-    width: 182px;
-}
-
-/* Float on hover */
-.float {
-    transition: transform .3s ease-out;
-}
-.float:hover {
-    transform: translateY(-8px);
-}
-
 /* Floating dots with fadeInDown */
 .hero-dots {
     position: absolute;
@@ -259,7 +247,6 @@ body{
 }
 .stage {
     position: relative;
-    border-radius: 28px;
 }
 .stage-card {
     position: absolute;
@@ -284,7 +271,7 @@ body{
     right: -115px;
     z-index: -1;
     width: 235px;
-    height: 220px;
+    height: auto;
 }
 /* ---------- Stat cards ---------- */
 .stat-card {
@@ -895,13 +882,6 @@ body{
     flex: none;
 }
 
-/* White button for dark backgrounds */
-.btn-light {
-    color: var(--hover);
-    background: #fff;
-    box-shadow: 0 10px 24px rgba(20, 20, 80, .2);
-}
-
 /* ---------- Software development ---------- */
 .dev {
     position: relative;
@@ -1071,9 +1051,9 @@ body{
 
 /* ---------- Connectivity ---------- */
 .pd {
-    overflow: hidden;
-    padding: 0px 0px 60px 20px;
+    padding: 0 20px 60px;
     background: linear-gradient(180deg, #f3f7fd 0%, #fff 100%);
+    overflow: hidden;
 }
 .pd-inner {
     display: grid;
@@ -1178,14 +1158,6 @@ body{
 }
 .pd-people:hover {
     transform: translateY(-8px);
-}
-.elementor-spacer-inner {
-    margin: 0% 50% 0% 0%;
-    padding: 0 0 0 0;
-    border-style: dashed;
-    border-width: 0 2px 0 0;
-    border-color: #C3C3C3;
-    border-radius: 0 0 0 0;
 }
 
 /* Dots (drawn in CSS) reuse the fadeInDown keyframes from the hero */
@@ -1573,7 +1545,6 @@ body{
 /* Tablet and mobile: hamburger + full-width accordion menu */
 @media (max-width:991px){
     .bar{
-        height: 76px;
         padding: 0 16px;
     }
     .toggle{
@@ -1589,7 +1560,7 @@ body{
         gap: 0;
         background: var(--panel);
         padding: 4px 16px 14px;
-        max-height: calc(100vh - 76px);
+        max-height: calc(100vh - var(--header-h));
         overflow-y: auto;
     }
     .header.open .nav{
@@ -1602,10 +1573,8 @@ body{
         font-size: 16px;
         border-radius: 0;
     }
-    .stage {
-        padding: 36px 16px;
-    }
-    .stage-card {
+    .stage-card,
+    .shape-card {
         display: none;
     }
     .features {
@@ -1672,10 +1641,6 @@ body{
     .showcase {
         margin-top: 40px;
     }
-    .stage {
-        padding: 36px 16px;
-    }
-    .stage-card,
     .dot-7 {
         display: none;
     }
@@ -1743,6 +1708,13 @@ body{
         animation: none;
     }
     .cw-shape{
+        animation: none;
+        opacity: 1;
+    }
+
+    /* NEW: the dots in the About and Connectivity sections */
+    .ab-dot,
+    .pd-dot{
         animation: none;
         opacity: 1;
     }
