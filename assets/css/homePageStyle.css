@@ -65,7 +65,7 @@ body{
 }
 .uniqbizzLoogIndexPage{
     display: block !important;
-    height: 30px !important;
+    height: 40px !important;
     width: auto !important;
     max-width: 100% !important;
 }
@@ -1542,128 +1542,24 @@ body{
     max-width: 1140px;
     margin: 0 auto;
 }
-.ft-grid {
-    display: grid;
-    grid-template-columns: 1.3fr .9fr 1fr 1.4fr;
-    gap: 44px;
+.ft-col {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
 }
-.ft-head {
-    margin: 0 0 22px;
-    font-size: 18px;
-    font-weight: 600;
-    color: #fff;
-}
-
 /* Logo and address */
 .ft-logo {
-    display: inline-block;
     margin-bottom: 22px;
 }
 .ft-logo img {
-    display: block;
     width: auto;
-    height: 34px;
-    filter: brightness(0) invert(1);   /* turns the logo white; remove this line if you have a white logo */
+    height: 100px;
 }
 .ft-address {
     margin: 0 0 28px;
     font-size: 15px;
     line-height: 1.75;
 }
-
-/* Social icons */
-.ft-social {
-    display: flex;
-    gap: 10px;
-}
-.ft-social a {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .14);
-    transition: background .25s, transform .25s;
-}
-.ft-social svg {
-    width: 16px;
-    height: 16px;
-    fill: #fff;
-    transition: fill .25s;
-}
-.ft-social a:hover {
-    background: #fff;
-    transform: translateY(-3px);
-}
-.ft-social a:hover svg {
-    fill: #1b4fd0;
-}
-
-/* Link lists */
-.ft-links {
-    display: grid;
-    gap: 14px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.ft-links a {
-    display: inline-block;
-    font-size: 15px;
-    text-decoration: none;
-    color: rgba(255, 255, 255, .8);
-    transition: color .25s, transform .25s;
-}
-.ft-links a:hover {
-    color: #fff;
-    transform: translateX(5px);
-}
-
-/* Subscribe form */
-.ft-note {
-    margin: 0 0 20px;
-    font-size: 15px;
-    line-height: 1.7;
-}
-.ft-form {
-    display: flex;
-    max-width: 340px;
-    overflow: hidden;
-    border-radius: 4px;
-    background: #fff;
-    transition: box-shadow .25s;
-}
-.ft-form:focus-within {
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, .35);
-}
-.ft-form input {
-    flex: 1;
-    min-width: 0;
-    padding: 14px 16px;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    font: 14px "Nunito", system-ui, sans-serif;
-    color: #14141c;
-}
-.ft-form button {
-    padding: 0 20px;
-    border: 0;
-    background: linear-gradient(90deg, #ff3834, #ff7133);
-    font: 600 14px "Poppins", system-ui, sans-serif;
-    color: #fff;
-    cursor: pointer;
-    transition: filter .25s;
-}
-.ft-form button:hover {
-    filter: brightness(1.08);
-}
-.ft a:focus-visible,
-.ft-form button:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-}
-
 /* Copyright bar */
 .ft-bottom {
     margin: 64px 0 0;
@@ -1672,15 +1568,6 @@ body{
     font-size: 14px;
     text-align: center;
     color: rgba(255, 255, 255, .8);
-}
-
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
 }
 
 /* Tablet and mobile: hamburger + full-width accordion menu */
@@ -1776,12 +1663,6 @@ body{
     .ft {
         padding-top: 110px;
     }
-    .ft-grid {
-        grid-template-columns: repeat(1, 1fr);
-    }
-    .ft-form {
-        max-width: 740px;
-    }
 }
 
 @media (max-width: 767px) {
@@ -1830,9 +1711,9 @@ body{
     .ft {
         padding-top: 90px;
     }
-    .ft-grid {
-        grid-template-columns: 1fr;
-        gap: 36px;
+    .ft-logo img {
+        width: auto;
+        height: 60px;
     }
 }
 @media (prefers-reduced-motion:reduce){
