@@ -187,7 +187,7 @@ body{
     line-height: 23px;
     border-radius: 4px;
     padding: 15px 24px 15px 24px;
-    background: linear-gradient(to right, #FF3834 0%, #FF7133 100%);
+    background: linear-gradient(to left, #037dfc 0%, #0451f2 100%);
     color: #fff;
     border-radius: 4px;
 }
@@ -196,18 +196,18 @@ body{
     font-size: 16px;
     font-weight: 500;
     line-height: 23px;
-    color: #FF5B33;
+    color: #114fe0;
     background: #fff;
     border-radius: 4px;
     padding: 15px 24px 15px 24px;
 }
 .btn-orange:hover {
-    color: #FF5B33;
+    color: #114fe0;
     background: #fff;
 }
 .btn-outline:hover {
     color: #fff;
-    background: linear-gradient(to right, #FF3834 0%, #FF7133 100%);
+    background: linear-gradient(to left, #037dfc 0%, #0451f2 100%);
 }
 
 /* Floating dots with fadeInDown */
