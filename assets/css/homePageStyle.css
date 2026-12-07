@@ -658,7 +658,7 @@ body{
 .fc-card:hover .fc-icon {
     transform: scale(1.08);
 }
-.fc-icon svg {
+.fc-icon img {
     width: 30px;
     height: 30px;
     fill: #fff;
