@@ -187,6 +187,17 @@ body{
     line-height: 23px;
     border-radius: 4px;
     padding: 15px 24px 15px 24px;
+    background: linear-gradient(to left, #037dfc 0%, #0451f2 100%);
+    color: #fff;
+    border-radius: 4px;
+}
+.btn-orange1 {
+    font-family: "Poppins", Sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 23px;
+    border-radius: 4px;
+    padding: 15px 24px 15px 24px;
     background: linear-gradient(to right, #FF3834 0%, #FF7133 100%);
     color: #fff;
     border-radius: 4px;
@@ -196,18 +207,22 @@ body{
     font-size: 16px;
     font-weight: 500;
     line-height: 23px;
-    color: #FF5B33;
+    color: #114fe0;
     background: #fff;
     border-radius: 4px;
     padding: 15px 24px 15px 24px;
 }
 .btn-orange:hover {
-    color: #FF5B33;
+    color: #114fe0;
+    background: #fff;
+}
+.btn-orange1:hover {
+    color: #FF3834;
     background: #fff;
 }
 .btn-outline:hover {
     color: #fff;
-    background: linear-gradient(to right, #FF3834 0%, #FF7133 100%);
+    background: linear-gradient(to left, #037dfc 0%, #0451f2 100%);
 }
 
 /* Floating dots with fadeInDown */
@@ -658,7 +673,7 @@ body{
 .fc-card:hover .fc-icon {
     transform: scale(1.08);
 }
-.fc-icon svg {
+.fc-icon img {
     width: 30px;
     height: 30px;
     fill: #fff;
@@ -1504,8 +1519,8 @@ body{
 .ft {
     position: relative;
     overflow: hidden;
-    padding: 130px 20px 0;
-    background: #fff url("../images/footer-bg04.webp") center / 100% 100% no-repeat;
+    padding: 80px 20px 0;
+    background: #fff url("../images/footer-bg05.webp") center / 100% 100% no-repeat;
     color: rgba(255, 255, 255, .85);
 }
 .ft-inner {
@@ -1521,7 +1536,7 @@ body{
 }
 /* Logo and address */
 .ft-logo {
-    margin-bottom: 22px;
+    margin-bottom: 40px;
 }
 .ft-logo img {
     width: auto;
@@ -1534,12 +1549,12 @@ body{
 }
 /* Copyright bar */
 .ft-bottom {
-    margin: 64px 0 0;
+    margin: 30px 0 30px;
     padding: 24px 0;
-    border-top: 1px solid rgba(255, 255, 255, .18);
+    border-top: 1px solid #000;
     font-size: 14px;
     text-align: center;
-    color: rgba(255, 255, 255, .8);
+    color: #000;
 }
 
 /* Tablet and mobile: hamburger + full-width accordion menu */
@@ -1605,7 +1620,7 @@ body{
         order: 2;      /* text first on small screens */
     }
     .why {
-        padding: 40px 20px 90px;
+        padding: 40px 20px 20px;
     }
     .why-grid {
         grid-template-columns: repeat(2, 1fr);
