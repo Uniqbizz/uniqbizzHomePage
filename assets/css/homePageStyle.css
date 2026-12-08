@@ -459,7 +459,7 @@ body{
     gap: .5em;
 }
 .kpi-value {
-    font-size: 2em;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1;
 }
@@ -836,13 +836,13 @@ body{
 .ab-phone { 
     z-index: 2; 
     top: 1%;       
-    left: 36%; 
-    width: 52%; 
+    left: 30%; 
+    width: 65%; 
 }
 .ab-woman { 
     z-index: 3; 
     bottom: -2%;   
-    left: 2%;  
+    left: 5%;  
     width: 42%; 
 }
 
@@ -1159,11 +1159,11 @@ body{
     height: auto;
     transition: transform .3s ease-out;
 }
-.pd-phone  { 
-    z-index: 2; 
-    top: 1%;   
-    left: 27%; 
-    width: 46.3%; 
+.pd-phone {
+    z-index: 2;
+    top: 15%;
+    left: 24%;
+    width: 55%;
 }
 .pd-people { 
     z-index: 3; 
@@ -1517,12 +1517,24 @@ body{
 
 /* ---------- Footer ---------- */
 .ft {
+    --ft-wave: linear-gradient(90deg, #f6f2fe 0%, #ebefff 55%, #d0d6de 100%);            /* change the wave color here */
     position: relative;
     overflow: hidden;
     padding: 80px 20px 0;
-    background: #fff url("../images/footer-bg05.webp") center / 100% 100% no-repeat;
     color: rgba(255, 255, 255, .85);
 }
+
+/* wave shape, colored from CSS */
+.ft::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--ft-wave);
+    -webkit-mask: url("../images/footer-wave.svg") center / 100% 100% no-repeat;
+            mask: url("../images/footer-wave.svg") center / 100% 100% no-repeat;
+}
+
 .ft-inner {
     position: relative;
     z-index: 1;
@@ -1534,19 +1546,16 @@ body{
     align-items: center;
     flex-direction: column;
 }
+
 /* Logo and address */
-.ft-logo {
-    margin-bottom: 40px;
-}
-.ft-logo img {
-    width: auto;
-    height: 100px;
-}
+.ft-logo { margin-bottom: 40px; }
+.ft-logo img { width: auto; height: 100px; }
 .ft-address {
     margin: 0 0 28px;
     font-size: 15px;
     line-height: 1.75;
 }
+
 /* Copyright bar */
 .ft-bottom {
     margin: 30px 0 30px;
@@ -1667,6 +1676,20 @@ body{
         align-items: flex-start;
         padding: 40px 28px;
     }
+    .kpi-value {
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+    }
+}
+@media (max-width: 592px) {
+    .kpi-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-around;
+        gap: .5em;
+        flex-direction: column;
+    }
 }
 @media (max-width: 575px) {
     .features {
@@ -1695,6 +1718,12 @@ body{
         width: auto;
         height: 60px;
     }
+    .kpi-value {
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 1;
+    }
+    
 }
 @media (prefers-reduced-motion:reduce){
     *{

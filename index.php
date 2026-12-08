@@ -3,6 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/x-icon" sizes="20x20" href="assets/images/fav.png">
         <title>Index</title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +17,7 @@
             <img src="assets/images/Shape-2.png" alt="" class="homeBackShapeImg">
             <header class="header" id="header">
                 <div class="bar">
-                    <a class="logo" href="index.html">
+                    <a class="logo" href="index.php">
                         <img src="assets/images/uniqbizz.png" alt="Uniqbizz" width="140" height="42" class="uniqbizzLoogIndexPage">
                     </a>
                     <button class="toggle" id="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
@@ -25,29 +26,29 @@
                     </button>
                     <ul class="nav" id="nav">
                         <li class="item">
-                            <a href="#" aria-expanded="false">Home</a>
+                            <a href="#home" aria-expanded="false">Home</a>
                         </li>
-                        <li class="item">
+                        <!-- <li class="item">
                             <a href="#" aria-expanded="false">Pages</a>
-                        </li>
-                        <li class="item">
+                        </li> -->
+                        <!-- <li class="item">
                             <a href="#" aria-expanded="false">Portfolio</a>
+                        </li> -->
+                        <li class="item">
+                            <a href="#features" aria-expanded="false">Our Solution</a>
                         </li>
                         <li class="item">
-                            <a href="#" aria-expanded="false">Blog</a>
+                            <a href="#about" aria-expanded="false">About Us</a>
                         </li>
                         <li class="item">
-                            <a href="#" aria-expanded="false">Shop</a>
-                        </li>
-                        <li class="item">
-                            <a href="#" aria-expanded="false">Contact</a>
+                            <a href="#contact-cta" aria-expanded="false">Contact</a>
                         </li>
                     </ul>
                 </div>
             </header>
             <div class="mainSection">
                 <!-- Section card 1 Start -->
-                <section class="hero">
+                <section class="hero" id="home">
                     <div class="hero-dots" aria-hidden="true">
                         <img class="dot dot-1" src="assets/images/hero/Ellipse04-7.png" width="9" height="9" alt="">
                         <img class="dot dot-2" src="assets/images/hero/Rectangle01-7.png" width="29" height="29" alt="">
@@ -115,21 +116,21 @@
                                                     <div class="kpi">
                                                         <span class="kpi-label">Total Sales</span>
                                                         <div class="kpi-row">
-                                                            <strong class="kpi-value">$18 378</strong>
+                                                            <strong class="kpi-value">&#8377; 24,80,000/-</strong>
                                                             <span class="kpi-trend up">+14%</span>
                                                         </div>
                                                     </div>
                                                     <div class="kpi">
                                                         <span class="kpi-label">Sales Today</span>
                                                         <div class="kpi-row">
-                                                            <strong class="kpi-value">$190</strong>
+                                                            <strong class="kpi-value">&#8377; 80,000/-</strong>
                                                             <span class="kpi-trend down">-6%</span>
                                                         </div>
                                                     </div>
                                                     <div class="kpi">
-                                                        <span class="kpi-label">Total Classes</span>
+                                                        <span class="kpi-label">Commission Earned</span>
                                                         <div class="kpi-row">
-                                                            <strong class="kpi-value">45</strong>
+                                                            <strong class="kpi-value">9,00,000</strong>
                                                             <span class="kpi-trend up">+0,36%</span>
                                                         </div>
                                                     </div>
@@ -543,7 +544,7 @@
             <div class="ft-inner">
                 <!-- Column 1: logo, address, social -->
                 <div class="ft-col">
-                    <a class="ft-logo" href="index.html">
+                    <a class="ft-logo" href="index.php">
                         <img src="assets/images/uniqbizz.png" alt="Uniqbizz">
                     </a>
                     <p class="ft-address text-dark">Address: 304 - 306 3rd Floor Dempo Tower Oppt. Shram Shakti Bhavan Patto Panaji Goa 403001</p>
