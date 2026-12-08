@@ -65,10 +65,10 @@
                             Innovative technology, integrated business systems and strategic support to help entrepreneurs build, manage and scale.
                         </p>
                         <div class="hero-actions">
-                            <a class="btn btn-orange" href="#">
+                            <a class="btn btn-orange" href="#features">
                                 Explore Solutions
                             </a>
-                            <a class="btn btn-outline" href="#">
+                            <a class="btn btn-outline" href="#contact-cta">
                                 Talk to Our Team
                             </a>
                         </div>
@@ -336,7 +336,7 @@
         <section class="cta" id="get-started">
             <div class="cta-box reveal">
                 <h2 class="cta-title">Transform Your Travel Business <br>with the Right Technology</h2>
-                <a class="btn btn-orange1" href="#">Explore Our Solutions</a>
+                <a class="btn btn-orange1" href="https://ca.uniqbizz.com/" target="_blank" rel="noopener noreferrer"> Explore Our Solutions </a>
             </div>
         </section>
 
@@ -547,9 +547,9 @@
                     <a class="ft-logo" href="index.php">
                         <img src="assets/images/uniqbizz.png" alt="Uniqbizz">
                     </a>
-                    <p class="ft-address text-dark">Address: 304 - 306 3rd Floor Dempo Tower Oppt. Shram Shakti Bhavan Patto Panaji Goa 403001</p>
+                    <p class="ft-address text-dark">Address: 304 - 306, 3rd Floor, Dempo Tower, Oppt. Shram Shakti Bhavan, Patto Panaji, Goa 403001</p>
                 </div>
-                <p class="ft-bottom">© 2019 Uniqbizz. All Rights Reserved.</p>
+                <p class="ft-bottom">© 2026 Uniqbizz. All Rights Reserved.</p>
             </div>
         </footer>
 
